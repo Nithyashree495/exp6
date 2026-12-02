@@ -1,17 +1,16 @@
-pipeeline {
+pipeline {
     agent any
+
     stages {
         stage('Checkout') {
             steps {
-                chechkout scm
-            
+                checkout scm
             }
         }
         stage('Build') {
             steps {
-                echo 'Complilling java application'
+                echo 'Compiling Java application'
                 bat 'javac App.java AppTest.java'
-
             }
         }
         stage('Test') {
@@ -22,14 +21,15 @@ pipeeline {
         }
         stage('Run Application') {
             steps {
-                echo 'Running java application'
+                echo 'Running Java application'
                 bat 'java -cp . App'
             }
         }
     }
+
     post {
         success {
-            echo 'CI Pipeline completed sucessfully'
+            echo 'CI Pipeline completed successfully'
         }
         failure {
             echo 'CI pipeline failed'
